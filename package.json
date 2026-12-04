@@ -1,0 +1,23 @@
+{
+  "name": "data-detective-musee-2046",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Data Detective - Peut-on faire confiance à ce résultat ? (Nuit de l'Info 2026, Musée des Réussites 2006-2046)",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run build -w client && npm run start -w server",
+    "seed": "npm run seed -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
